@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b2a">
+<title>ALPHA AI Commerce</title>
+<style>
+:root{--green:#123b2a;--green2:#1e6b45;--lime:#b6d66b;--ink:#17231d;--muted:#64736a;--bg:#f4f7f4;--line:#e1e9e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:white;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:39px;height:39px;border:2px solid var(--lime);border-radius:12px;display:grid;place-items:center;font-weight:900;color:var(--lime);font-size:18px}.brand strong{display:block;letter-spacing:.4px}.brand small{color:#d5e6d9;font-size:11px}
+.status{font-size:11px;border:1px solid #6c927c;padding:6px 9px;border-radius:20px;color:#e3f3e6}
+main{max-width:1080px;margin:auto;padding:22px 16px 50px}.eyebrow{color:var(--green2);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:27px;line-height:1.15;margin:7px 0}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:24px;margin-top:5px;color:var(--green)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);padding:10px 13px;border-radius:11px;font-weight:700;font-size:12px}.tab.active{background:var(--green);border-color:var(--green);color:white}
+.panel{margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 14px;line-height:1.45}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #d7e1d9;border-radius:10px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}textarea{min-height:88px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.primary{background:var(--green2);border:0;color:white;padding:12px 16px;border-radius:10px;font-weight:800;margin-top:13px;width:100%;font-size:14px}
+button.secondary{background:white;border:1px solid var(--line);color:var(--green);padding:9px 12px;border-radius:9px;font-weight:700}
+.output{background:#f0f6ef;border:1px dashed #9bb9a1;padding:13px;border-radius:11px;margin-top:13px;white-space:pre-wrap;font-size:13px;line-height:1.55;display:none}
+.item{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13px}.item:first-of-type{border-top:0}.tag{font-size:10px;background:#edf5ed;color:var(--green2);padding:5px 8px;border-radius:20px;white-space:nowrap;height:max-content}
+.notice{font-size:11px;color:#68766c;background:#f7faf7;border:1px solid var(--line);border-radius:10px;padding:11px;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#849188;font-size:11px;padding:18px}
+.view{display:none}.view.active{display:block}
+@media(min-width:760px){main{padding:32px 24px}.stats{grid-template-columns:repeat(3,180px)}.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel{margin-bottom:14px}h1{font-size:34px}}
+@media(max-width:520px){.stats{gap:7px}.stat{padding:12px}.stat b{font-size:20px}.grid2{grid-template-columns:1fr}.status{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">A</div><div><strong>ALPHA AI COMMERCE</strong><small>Advertise. Connect. Sell. Deliver.</small></div></div>
+ <div class="status">EARLY ACCESS · DEMO</div>
+</header>
+<main>
+ <div class="eyebrow">Global business platform</div>
+ <h1>Turn your products into opportunities.</h1>
+ <p class="sub">A central workspace for businesses to prepare product listings, create marketing content and organise sales activity.</p>
+ <section class="stats">
+  <div class="stat"><small>Products added</small><b id="productCount">0</b></div>
+  <div class="stat"><small>Ad drafts created</small><b id="adCount">0</b></div>
+  <div class="stat"><small>Orders received</small><b>0</b></div>
+ </section>
+ <nav class="tabs">
+  <button class="tab active" data-view="overview">Overview</button>
+  <button class="tab" data-view="products">Products</button>
+  <button class="tab" data-view="marketing">AI advert studio</button>
+  <button class="tab" data-view="sales">Sales & orders</button>
+ </nav>
+ <section id="overview" class="view active">
+  <div class="columns">
+   <div class="panel"><h2>Welcome to your commerce workspace</h2><p class="hint">This is the first interface prototype. Add a product and prepare an advert to test the workflow.</p>
+    <div class="item"><span><b>1. Business onboarding</b><br><small>Business profile and verification process</small></span><span class="tag">Planned</span></div>
+    <div class="item"><span><b>2. Product catalogue</b><br><small>Organise products, prices and stock</small></span><span class="tag">Prototype</span></div>
+    <div class="item"><span><b>3. Marketing & sales agents</b><br><small>Prepare campaigns and qualify enquiries</small></span><span class="tag">Planned</span></div>
+    <div class="item"><span><b>4. Orders & delivery</b><br><small>Coordinate payment and fulfilment</small></span><span class="tag">Planned</span></div>
+   </div>
+   <div class="panel"><h2>Platform principles</h2><p class="hint">ALPHA AI Commerce is designed as an independent global technology platform.</p>
+    <div class="item"><span>Verified businesses</span><span class="tag">Required</span></div>
+    <div class="item"><span>Seller-approved prices and terms</span><span class="tag">Required</span></div>
+    <div class="item"><span>Buyer consent and privacy</span><span class="tag">Required</span></div>
+    <div class="item"><span>Human review for exceptions</span><span class="tag">Required</span></div>
+   </div>
+  </div>
+ </section>
+ <section id="products" class="view">
+  <div class="panel"><h2>Add a product or service</h2><p class="hint">Enter accurate information. This demo stores entries only in this browser session.</p>
+   <label>Product or service name</label><input id="pname" placeholder="e.g. Nutri-Plant Organic Plus Fertilizer">
+   <div class="grid2"><div><label>Price</label><input id="pprice" placeholder="e.g. USD 36 per litre"></div><div><label>Category</label><select id="pcat"><option>Agriculture</option><option>Food & produce</option><option>Retail</option><option>Professional services</option><option>Other</option></select></div></div>
+   <label>Key features / accurate description</label><textarea id="pdesc" placeholder="Describe the product, pack size, availability and verified features."></textarea>
+   <button class="primary" id="addProduct">Add product to demo catalogue</button>
+   <div id="productList" class="notice">No products added yet.</div>
+  </div>
+ </section>
+ <section id="marketing" class="view">
+  <div class="panel"><h2>AI advert studio</h2><p class="hint">Create a structured advert draft from the information you provide. This first demo uses a local template, not a live AI service.</p>
+   <label>Product / service</label><input id="aname" placeholder="Enter product name">
+   <label>Target customer</label><input id="audience" placeholder="e.g. Commercial and small-scale farmers">
+   <label>Main verified benefit</label><textarea id="benefit" placeholder="Enter a benefit you can substantiate. Avoid unverified guarantees."></textarea>
+   <div class="grid2"><div><label>Price / offer</label><input id="aoffer" placeholder="Optional"></div><div><label>Contact / call to action</label><input id="acontact" placeholder="Phone, website or enquiry instruction"></div></div>
+   <button class="primary" id="makeAd">Create advert draft</button>
+   <div id="adOutput" class="output"></div>
+  </div>
+ </section>
+ <section id="sales" class="view">
+  <div class="panel"><h2>Sales & order management</h2><p class="hint">The live lead inbox, AI sales conversations, payment verification and delivery assignment will be connected in later development stages.</p>
+   <div class="item"><span>Buyer enquiries</span><span class="tag">Not connected</span></div>
+   <div class="item"><span>Quotes and orders</span><span class="tag">Not connected</span></div>
+   <div class="item"><span>Payment gateway</span><span class="tag">Not connected</span></div>
+   <div class="item"><span>Delivery partners and tracking</span><span class="tag">Not connected</span></div>
+   <div class="notice">No real orders or payments can be accepted through this prototype. A secure backend and payment integrations are required before launch.</div>
+  </div>
+ </section>
+ <footer>ALPHA AI COMMERCE · Independent global technology platform · Prototype v0.1</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(t.dataset.view).classList.add('active')}));
+let products=[],ads=0;
+document.getElementById('addProduct').addEventListener('click',()=>{
+ const name=document.getElementById('pname').value.trim(),price=document.getElementById('pprice').value.trim(),desc=document.getElementById('pdesc').value.trim(),cat=document.getElementById('pcat').value;
+ if(!name||!desc){alert('Please enter the product name and description.');return}
+ products.push({name,price,desc,cat});document.getElementById('productCount').textContent=products.length;
+ document.getElementById('productList').innerHTML=products.map(p=>'<div class="item"><span><b>'+escapeHtml(p.name)+'</b><br><small>'+escapeHtml(p.cat)+' · '+escapeHtml(p.price||'Price not set')+'</small></span><span class="tag">Demo listing</span></div>').join('');
+ document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pdesc').value='';
+});
+document.getElementById('makeAd').addEventListener('click',()=>{
+ const n=document.getElementById('aname').value.trim(),a=document.getElementById('audience').value.trim(),b=document.getElementById('benefit').value.trim(),o=document.getElementById('aoffer').value.trim(),c=document.getElementById('acontact').value.trim();
+ if(!n||!a||!b){alert('Please enter the product, target customer and a verified benefit.');return}
+ const draft=`INTRODUCING ${n.toUpperCase()}\\n\\nDesigned for: ${a}.\\n\\nWhy consider it? ${b}\\n\\n${o?'Offer: '+o+'\\n\\n':''}${c?'Interested? '+c:'Contact us to learn more.'}\\n\\nAsk for full product details and availability before ordering.`;
+ const out=document.getElementById('adOutput');out.textContent=draft;out.style.display='block';ads++;document.getElementById('adCount').textContent=ads;
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
